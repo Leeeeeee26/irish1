@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pink Tulip Greeting Card</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #ff6f91;
+      color: white;
+      padding: 20px 0;
+      font-size: 1.8em;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      height: 40px;
+      width: auto;
+      border-radius: 5px;
+    }
+
+    /* Envelope Button */
+    .envelope-btn {
+      position: relative;
+      width: 180px;
+      height: 120px;
+      background: #ff4d6d;
+      margin: 80px auto 20px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.4s ease, background 0.3s;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .envelope-btn:hover {
+      transform: scale(1.05);
+      background: #ff6f91;
+    }
+
+    .envelope-btn::before,
+    .envelope-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-btn::before {
+      clip-path: polygon(0 0, 50% 50%, 100% 0);
+      background: #ff758f;
+      top: 0;
+      z-index: 2;
+      transform-origin: top;
+    }
+
+    .envelope-btn::after {
+      clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+      bottom: 0;
+      z-index: 1;
+    }
+
+    .envelope-btn.open::before {
+      transform: rotateX(180deg);
+      background: #ffd166;
+    }
+
+    .hint {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    /* Message Card */
+    .content {
+      max-width: 700px;
+      margin: 25px auto;
+      background:pink;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: justify;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* Center and glow the image */
+    .content img {
+      width: 80%;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      max-height: 500px;
+      object-fit: cover;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.5), 
+                  0 0 40px rgba(255, 182, 193, 0.4);
+      transition: transform 0.6s ease;
+    }
+
+    .content img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 35px rgba(255, 105, 180, 0.7),
+                  0 0 60px rgba(255, 182, 193, 0.6);
+    }
+
+    .signature {
+      text-align: right;
+      font-style: italic;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #ff4d6d;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 1.4em;
+      }
+      .envelope-btn {
+        width: 140px;
+        height: 90px;
+      }
+      .content img {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌷 Header with Pink Tulips -->
+  <header>
+    🌷 Happy 18th Birthday baby 🌷
+  </header>
+
+  <!-- Envelope-shaped button -->
+  <button class="envelope-btn" id="envelopeBtn" onclick="showMessage()"></button>
+
+  <p class="hint">Click the envelope</p>
+
+  <!-- Hidden Message -->
+  <div id="content" class="content">
+    <img src="Messenger_creation_7AE8003C-E07B-48D5-91ED-1599EF1C0D0C.jpg" alt="Greeting Image">
+    <p>From the moment you came into my life, everything changed for the better. You’ve brought warmth to my cold days, laughter to my quiet nights and love to every corner of my heart.</p>
+    <p>Each memory we’ve made together i'll forever cherish it. reminding me of how lucky I am to have you by my side. No matter how far apart we may be my heart always finds its way back to you.</p>
+    <p>Thank you for being my reason to smile, for believing in me even when I couldn’t and for loving me so genuinely. You make every day feel like a beautiful new beginning.</p>
+    <p>With all my love, forever and always .</p>
+    <p>Happy 18th Birthday Baby i love you</p>
+    <div class="signature">— Leeqtie 💕</div>
+  </div>
+
+  <script>
+    function showMessage() {
+      const envelope = document.getElementById("envelopeBtn");
+      const content = document.getElementById("content");
+
+      envelope.classList.toggle("open");
+
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+        content.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+
+</body>
+</html>
